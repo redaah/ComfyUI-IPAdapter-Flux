@@ -55,8 +55,10 @@ def forward_orig_ipa(
     y: Tensor,
     guidance: Tensor|None = None,
     control=None,
+    timestep_zero_index=None,
     transformer_options={},
     attn_mask: Tensor = None,
+    **kwargs,
 ) -> Tensor:
     patches_replace = transformer_options.get("patches_replace", {})
     if img.ndim != 3 or txt.ndim != 3:
